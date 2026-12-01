@@ -34,7 +34,7 @@ plugin (logic) or theme (presentation).
 Capabilities, nonces, input validation, output escaping, personal data stored or sent.
 
 ## Languages
-Source strings (English), Ukrainian translation, what changes on `/en/`.
+Source strings (English), translations per language, what changes on the second language URL.
 
 ## Performance
 Queries, assets, caching, anything measured.

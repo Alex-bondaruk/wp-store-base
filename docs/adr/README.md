@@ -33,4 +33,4 @@ What gets easier, what gets harder, what to revisit and when.
 - Structured content (ACF Free vs none vs blocks)
 - Custom database tables (only with a proven need)
 - Delivery and payment integrations
-- Headless or classic front end (default here: classic; see the reasoning in the comp-net project)
+- Headless or classic front end (default here: classic; headless adds a second stack and checkout/session complexity, revisit only for several front ends or very high traffic)
