@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
 . ./project.conf
 . scripts/plugins.sh
+. scripts/lib.sh
 
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
@@ -24,9 +25,9 @@ if [ "$DEFAULT_LOCALE" != "en_US" ]; then
 fi
 wp option update timezone_string "$TIMEZONE"
 wp rewrite structure '/%postname%/' --hard
-wp plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --activate
+retry 3 wp plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --activate
 if [ "$DEFAULT_LOCALE" != "en_US" ]; then
-	wp language plugin install woocommerce "$DEFAULT_LOCALE"
+	retry 3 wp language plugin install woocommerce "$DEFAULT_LOCALE"
 fi
 # Bundled sample plugins we do not use: unused code is attack surface.
 wp plugin delete akismet hello

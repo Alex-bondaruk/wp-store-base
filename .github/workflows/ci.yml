@@ -120,3 +120,52 @@ jobs:
           name: playwright-traces
           path: test-results/
           retention-days: 7
+
+  init-selftest:
+    name: Self-test (init a new project)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      E2E_BASE_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The base must keep producing a working project: rename it with the real script, then run everything.
+      - name: Create a project from the base
+        run: |
+          mkdir "$RUNNER_TEMP/acme"
+          rsync -a --exclude .git ./ "$RUNNER_TEMP/acme/"
+          cd "$RUNNER_TEMP/acme"
+          sed -i 's/^PROJECT_SLUG=.*/PROJECT_SLUG=acme-shop/; s/^PROJECT_NAME=.*/PROJECT_NAME="Acme Shop"/; s/^PHP_NAMESPACE=.*/PHP_NAMESPACE=AcmeShop/; s/^CODE_PREFIX=.*/CODE_PREFIX=acmeshop/; s/^CSS_PREFIX=.*/CSS_PREFIX=as/' project.conf
+          scripts/init-project.sh
+          scripts/init-project.sh --apply
+          if grep -rIn 'store-base\|StoreBase\|storebase\|Store Base' . --exclude-dir=node_modules --exclude-dir=vendor | grep -v 'scripts/init-project.sh'; then
+            echo "Base identifiers left after init"; exit 1
+          fi
+      - name: Static checks on the new project
+        working-directory: ${{ runner.temp }}/acme
+        run: |
+          composer update --lock --no-interaction
+          composer install --no-interaction --prefer-dist
+          npm install --package-lock-only
+          npm ci
+          composer lint
+          composer test
+          composer phpstan
+          scripts/check-specs.sh
+          npm run lint
+      - name: E2E on a fresh stack
+        working-directory: ${{ runner.temp }}/acme
+        run: |
+          npx playwright install --with-deps chromium
+          cp .env.example .env
+          docker compose up -d --wait
+          scripts/install.sh
+          scripts/seed-demo.sh
+          npm run test:e2e

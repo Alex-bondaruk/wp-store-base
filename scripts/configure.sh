@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 . ./project.conf
 . scripts/plugins.sh
+. scripts/lib.sh
 
 wp() {
 	docker compose run --rm -T \
@@ -15,8 +16,8 @@ wp() {
 export DEFAULT_LANG DEFAULT_LOCALE DEFAULT_LANG_NAME DEFAULT_LANG_FLAG
 export SECOND_LANG SECOND_LOCALE SECOND_LANG_NAME SECOND_LANG_FLAG
 
-wp plugin install polylang --version="$POLYLANG_VERSION" --activate
-wp plugin install advanced-custom-fields --version="$ACF_VERSION" --activate
+retry 3 wp plugin install polylang --version="$POLYLANG_VERSION" --activate
+retry 3 wp plugin install advanced-custom-fields --version="$ACF_VERSION" --activate
 wp eval-file - < scripts/setup-languages.php
 
 # Store settings from project.conf.
