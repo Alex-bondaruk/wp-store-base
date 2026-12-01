@@ -1,0 +1,17 @@
+{
+  "name": "store-base",
+  "private": true,
+  "description": "Front-end development tooling for the Store Base project",
+  "scripts": {
+    "lint:js": "wp-scripts lint-js \"wp-content/**/*.js\" --no-error-on-unmatched-pattern",
+    "lint:css": "wp-scripts lint-style \"wp-content/**/*.css\" --allow-empty-input",
+    "lint": "npm run lint:js && npm run lint:css",
+    "format": "wp-scripts format wp-content",
+    "test:e2e": "playwright test",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@wordpress/scripts": "^37.2.0"
+  }
+}

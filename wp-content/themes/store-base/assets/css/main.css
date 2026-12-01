@@ -1,0 +1,71 @@
+/* Design tokens: replace with the project's design (Figma variables). */
+:root {
+	--sb-color-text: #1a1a1a;
+	--sb-color-bg: #fff;
+	--sb-color-accent: #2563eb;
+	--sb-color-muted: #f3f4f6;
+	--sb-radius: 8px;
+	--sb-container: 1200px;
+}
+
+body {
+	margin: 0;
+	color: var(--sb-color-text);
+	background: var(--sb-color-bg);
+	font-family: system-ui, sans-serif;
+}
+
+.sb-container {
+	max-width: var(--sb-container);
+	margin: 0 auto;
+	padding: 0 16px;
+}
+
+.sb-header {
+	border-bottom: 1px solid var(--sb-color-muted);
+}
+
+.sb-header__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 64px;
+}
+
+.sb-header__logo {
+	color: inherit;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.sb-header__tools {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.sb-menu,
+.sb-lang {
+	display: flex;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sb-cart__count {
+	display: inline-block;
+	min-width: 1.5em;
+	padding: 0 6px;
+	color: #fff;
+	text-align: center;
+	background: var(--sb-color-accent);
+	border-radius: 999px;
+}
+
+.sb-footer {
+	margin-top: 48px;
+	padding: 24px 0;
+	background: var(--sb-color-muted);
+}
