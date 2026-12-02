@@ -113,6 +113,16 @@ jobs:
       - name: Seed demo products
         run: scripts/seed-demo.sh
       - run: npm run test:e2e
+      - name: Diagnose the shop page
+        if: failure()
+        run: |
+          docker compose run --rm -T wpcli wp post list --post_type=product --fields=ID,post_title,post_status
+          docker compose run --rm -T wpcli wp option get woocommerce_coming_soon || true
+          docker compose run --rm -T wpcli wp eval 'echo get_permalink( wc_get_page_id( "shop" ) ), "\n";'
+          curl -sSL -o /tmp/shop.html -w 'shop: %{http_code} %{url_effective}\n' http://localhost:8080/shop/
+          grep -o '<title>[^<]*' /tmp/shop.html || true
+          grep -c 'class="product' /tmp/shop.html || true
+          head -c 1500 /tmp/shop.html
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4
