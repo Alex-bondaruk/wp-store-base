@@ -30,7 +30,7 @@ What gets easier, what gets harder, what to revisit and when.
 ## Decisions every new store needs early
 - Hosting and environments (staging, backups, restore test)
 - Languages and translating products (Polylang free vs the paid WooCommerce add-on)
-- Structured content (ACF Free vs none vs blocks)
+- Structured content (Secure Custom Fields vs none vs native blocks)
 - Custom database tables (only with a proven need)
 - Delivery and payment integrations
 - Headless or classic front end (default here: classic; headless adds a second stack and checkout/session complexity, revisit only for several front ends or very high traffic)

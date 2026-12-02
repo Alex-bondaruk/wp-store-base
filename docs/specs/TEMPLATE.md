@@ -27,7 +27,7 @@ Short user stories or flows (visitor, customer, editor, admin).
 Screens (Figma node ids), states (empty, error, loading), responsive rules, accessibility needs.
 
 ## Data, hooks and interfaces
-Options, meta, taxonomies, tables, REST/AJAX endpoints, filters/actions, ACF fields. Which side owns them:
+Options, meta, taxonomies, tables, REST/AJAX endpoints, filters/actions, custom fields. Which side owns them:
 plugin (logic) or theme (presentation).
 
 ## Security and privacy

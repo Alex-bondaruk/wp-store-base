@@ -14,7 +14,7 @@ scripts/init-project.sh --apply    # renames identifiers, folders and files
 composer update --lock && npm install --package-lock-only
 ```
 
-Replace `README.md` with the project's own and delete anything you do not use (for example Polylang or ACF rows in
+Replace `README.md` with the project's own and delete anything you do not use (for example Polylang or Secure Custom Fields rows in
 `docs/plugins.md` and `scripts/configure.sh`, if the store is single-language or needs no custom fields).
 
 ## 3. Bring it up

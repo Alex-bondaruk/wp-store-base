@@ -8,7 +8,7 @@ when it is a real trade-off). Pinned versions live in `scripts/plugins.sh`; upda
 |---|---|---|---|---|---|
 | WooCommerce | Store engine: catalog, cart, checkout, orders (HPOS) | 11.3.1 | GPLv3 | wordpress.org | Required. Our core plugin declares HPOS compatibility. |
 | Polylang | Languages (default + second) | 3.9.2 | GPLv3 or later | wordpress.org | Free edition. Translating products needs the paid add-on; remove if the store is single-language. |
-| Advanced Custom Fields (ACF Free) | Editor-managed structured fields | 6.8.12 | GPLv2 or later | wordpress.org (`advanced-custom-fields`, by WP Engine) | Not the Secure Custom Fields fork. Field groups are registered in code by the core plugin. Remove if not needed. |
+| Secure Custom Fields (SCF) | Editor-managed structured fields: repeaters, flexible content, options pages, blocks | 6.9.10 | GPLv2 or later | wordpress.org (`secure-custom-fields`, by WordPress.org) | Free alternative to ACF Pro features; API compatible with ACF. Field groups are registered in code by the core plugin. Not tested with Polylang yet. Remove if not needed. |
 | store-base-core | Our business logic | 0.1.0 | proprietary (private) | this repo | `wp-plugin-core` skill applies. |
 
 Removed on purpose: Akismet and Hello Dolly (bundled samples, unused; deleted by `scripts/install.sh`).
