@@ -116,13 +116,18 @@ jobs:
       - name: Diagnose the shop page
         if: failure()
         run: |
-          docker compose run --rm -T wpcli wp post list --post_type=product --fields=ID,post_title,post_status
-          docker compose run --rm -T wpcli wp option get woocommerce_coming_soon || true
-          docker compose run --rm -T wpcli wp eval 'echo get_permalink( wc_get_page_id( "shop" ) ), "\n";'
-          curl -sSL -o /tmp/shop.html -w 'shop: %{http_code} %{url_effective}\n' http://localhost:8080/shop/
-          grep -o '<title>[^<]*' /tmp/shop.html || true
-          grep -c 'class="product' /tmp/shop.html || true
-          head -c 1500 /tmp/shop.html
+          {
+            docker compose run --rm -T wpcli wp post list --post_type=product --fields=ID,post_title,post_status || true
+            echo "coming_soon: $(docker compose run --rm -T wpcli wp option get woocommerce_coming_soon 2>&1 || true)"
+            docker compose run --rm -T wpcli wp eval 'echo "shop permalink: ", get_permalink( wc_get_page_id( "shop" ) ), "\n";' || true
+            curl -sSL -o /tmp/shop.html -w 'shop: %{http_code} %{url_effective}\n' http://localhost:8080/shop/ || true
+            grep -o '<title>[^<]*' /tmp/shop.html || true
+            echo "product markers: $(grep -c 'class="product' /tmp/shop.html || true)"
+            sed -e 's/<script.*//' /tmp/shop.html | head -c 1200
+          } > /tmp/diag.txt 2>&1
+          # Surfaced as an annotation so it is readable without opening the raw log.
+          msg=$(sed -e 's/%/%25/g' -e 's/\r//g' /tmp/diag.txt | awk 'BEGIN{ORS="%0A"}1')
+          echo "::error title=shop-diagnostics::${msg}"
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4
