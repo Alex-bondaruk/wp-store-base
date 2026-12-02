@@ -28,6 +28,9 @@ wp option update woocommerce_price_thousand_sep "$THOUSAND_SEP"
 wp option update woocommerce_price_decimal_sep "$DECIMAL_SEP"
 wp option update woocommerce_allowed_countries "specific"
 wp option update woocommerce_specific_allowed_countries "[\"$COUNTRY\"]" --format=json
+# Fresh WooCommerce stores start in "coming soon" mode, which hides the catalog from visitors (and from E2E).
+# This script prepares development and CI stacks only; production launch is a deliberate owner action.
+wp option update woocommerce_coming_soon "no"
 
 # Orders in dedicated tables (HPOS) instead of wp_posts. No compatibility mode.
 if [ "$(wp option get woocommerce_custom_orders_table_enabled 2>/dev/null || true)" != "yes" ]; then
