@@ -8,7 +8,7 @@
     "lint": "npm run lint:js && npm run lint:css",
     "format": "wp-scripts format wp-content",
     "test:e2e": "playwright test",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
